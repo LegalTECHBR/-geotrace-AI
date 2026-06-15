@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1781422238778,
+      "tag": "0000_reflective_victor_mancha",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1781422321404,
+      "tag": "0001_flowery_eternals",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1781475037273,
+      "tag": "0002_pale_sabra",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1781536182444,
+      "tag": "0003_daily_sugar_man",
+      "breakpoints": true
+    }
+  ]
+}
