@@ -296,69 +296,22 @@ export default function Home() {
         let gpsLongitude: number | null = null;
         let gpsAccuracy: number | null = null;
 
-        async function track() {
-  try {
-    // ❌ BLOCO REMOVIDO - não existe mais o if de geolocation
-    
-    let deviceModel: string | null = null;
-    let platformVersion: string | null = null;
-    try {
-      if ((navigator as any).userAgentData?.getHighEntropyValues) {
-        const hints = await (navigator as any).userAgentData.getHighEntropyValues([
-          "model", "platformVersion", "fullVersionList"
-        ]);
-        deviceModel = hints.model || null;
-        platformVersion = hints.platformVersion || null;
-      }
-    } catch {
-      // Not supported
-    }
-
-// Track visitor with Client Hints (SEM GPS - sem pop-up de localização)
-useEffect(() => {
-  async function track() {
-    try {
-      let deviceModel: string | null = null;
-      let platformVersion: string | null = null;
-      
-      try {
-        if ((navigator as any).userAgentData?.getHighEntropyValues) {
-          const hints = await (navigator as any).userAgentData.getHighEntropyValues([
-            "model", "platformVersion", "fullVersionList"
-          ]);
-          deviceModel = hints.model || null;
-          platformVersion = hints.platformVersion || null;
+        if ("geolocation" in navigator) {
+          try {
+            const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
+              navigator.geolocation.getCurrentPosition(resolve, reject, {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0,
+              });
+            });
+            gpsLatitude = pos.coords.latitude;
+            gpsLongitude = pos.coords.longitude;
+            gpsAccuracy = Math.round(pos.coords.accuracy);
+          } catch {
+            // User denied or timeout
+          }
         }
-      } catch {
-        // Not supported
-      }
-
-      const res = await fetch("/api/track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          screenResolution: `${window.screen.width}x${window.screen.height}`,
-          pageUrl: window.location.href,
-          gpsLatitude: null,
-          gpsLongitude: null,
-          gpsAccuracy: null,
-          deviceModel,
-          platformVersion,
-        }),
-      });
-      
-      const result = await res.json();
-      setData(result);
-    } catch (err) {
-      console.error("[GeoTrace] Tracking failed:", err);
-    } finally {
-      setLoading(false);
-    }
-  }
-  
-  track();
-}, []);
 
         let deviceModel: string | null = null;
         let platformVersion: string | null = null;
